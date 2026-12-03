@@ -1,6 +1,6 @@
 # Codex Advisor
 
-The standalone plugin at `plugins/codex-advisor/` packages the `$codex-advisor` skill. It requests `gpt-6.2-astra` at `high` reasoning for a native Codex subagent. Consultation depends on the question. The main agent can request independent scrutiny even when it uses the same model.
+The standalone plugin at `plugins/codex-advisor/` packages the `$codex-advisor` skill. It requests `gpt-6.2-astra` at `xhigh` reasoning for a native Codex subagent. Consultation depends on the question. The main agent can request independent scrutiny even when it uses the same model.
 
 The idea was inspired by [RPIV Advisor](https://github.com/juicesharp/rpiv-mono/tree/main/packages/rpiv-advisor), which uses a Pi tool. This Codex implementation uses original instructions and native subagent dispatch.
 
