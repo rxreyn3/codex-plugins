@@ -1,6 +1,6 @@
 {
   "name": "codex-advisor",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "A second opinion from a configured native Codex subagent for consequential decisions and stalled work.",
   "author": {
     "name": "Ryan Reynolds"
