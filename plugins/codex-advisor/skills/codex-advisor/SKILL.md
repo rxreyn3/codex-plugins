@@ -1,28 +1,26 @@
 ---
 name: codex-advisor
-description: Consult a configured native Codex subagent for a focused second opinion when a consequential decision is ambiguous, repeated approaches fail, evidence conflicts, or the user explicitly asks for an advisor. The main agent retains the task.
+description: Get a second opinion before making a consequential recommendation, interpreting evidence, choosing between meaningful trade-offs, or pursuing a costly workaround. Use when explicitly requested or under standing authorization, even if the answer seems clear.
 ---
 
 # Codex Advisor
 
-Use one native Codex subagent for focused advice, then continue the original task. The advisor may use its normal available tools to check evidence. Its role is to advise; it does not take over implementation or communication with the user.
-
 ## When to consult
 
-Consult proactively under standing authorization; do not wait for the user to invoke the skill when the following conditions apply.
+Under standing authorization, consult once per consequential question as soon as you can state the decision and point to relevant evidence. A confident first answer can still rest on a weak assumption. For example, before recommending a rollout after passing tests, ask what the tests establish about the population that will receive it.
 
-Consult when an independent reading could change a consequential decision or conclusion. First check whether direct inspection or existing review already settles the question. An explicit request for advice takes precedence. Ask the user when the missing input is their preference or authorization.
+Skip routine facts a direct check can settle and questions already covered by adequate independent review unless the evidence or proposal materially changes. Honor explicit requests. Ask the user for preferences, permission or facts only they can provide.
 
 ## Briefing the advisor
 
 Choose the mode that fits the question. Include relevant constraints, sources and one focused question within the existing security, privacy and data-handling boundaries.
 
-- **Proposal critique.** Give the advisor the proposal, supporting evidence and assumptions. Ask which weaknesses matter and what alternative would address them. Use this for architecture, implementation plans, code reviews and proposed changes.
+- **Proposal critique.** Give the advisor the proposal, supporting evidence and assumptions. Ask which assumptions could change the decision and what evidence supports or challenges them. Keep the proposal if it holds up. Use this for architecture, implementation plans, code reviews and proposed changes.
 - **Independent assessment.** Give the advisor the evidence, constraints and question in a fresh context. Withhold your conclusion and any history or commentary that reveals it. Prefer this for ambiguous investigations, competing explanations, experimental interpretation and consequential factual or analytical conclusions.
 
 ## Advisor configuration
 
-Request `gpt-6.2-astra`. Choose or escalate reasoning effort autonomously as the question warrants.
+Prefer `gpt-6.3-astra` when the native tool permits model selection. When the host requires inheritance, omit the model override and use the parent model. Honor explicit user settings. If a required model, effort or context setting is unavailable, report the limitation and get authorization before substituting.
 
 - **Medium** for focused second opinions, bounded trade-offs and sanity checks.
 - **High** by default for substantive consultations, complex investigations, architecture and consequential decisions.
@@ -30,8 +28,10 @@ Request `gpt-6.2-astra`. Choose or escalate reasoning effort autonomously as the
 
 ## Dispatch
 
-Read the native subagent tool’s current contract. Pass the selected model and reasoning effort explicitly and use a supported history setting. Always isolate an independent assessment from the primary agent’s conclusion. Ask for the recommendation, supporting evidence and remaining uncertainty. Instruct the advisor to avoid nested consultations. If the requested settings are unavailable, report the limitation. Use a substitute only with explicit authorization.
+Check the current tool contract. Start one native subagent with the selected effort. Use a fresh context for independent assessment (`fork_turns="none"` where supported). Include enough primary evidence or source pointers to evaluate the question without the parent chat. If an isolated assessment is unavailable, say so.
 
-Wait for the advisor's answer. If the tool reports effective model or reasoning settings, verify each reported setting against the request. A reported mismatch is an advisor dispatch error; report it and do not present the result as the configured advisor's guidance. Missing effective settings alone are not an error and do not require a routine caveat. Attribute the advice to "the advisor" without claiming a verified execution model. When the user asks which model ran, requests runtime proof, or a prerequisite explicitly requires verified model or reasoning settings, distinguish the requested settings from what the tool actually confirms. Missing required confirmation leaves that prerequisite unresolved.
+Keep the assignment read-only and within the original scope. Ask the advisor to check sources, give a judgment, identify what could change it, and avoid nested consultations. Continue independent work while waiting. Review the answer before taking the dependent step.
 
-Compare the result with your own assessment. Verify material claims, including points of agreement. Investigate disagreements that could change the decision and explain the final recommendation and remaining uncertainty. The primary agent owns the decision. Advice confers no additional permissions.
+Check any reported execution settings against the request. Report a mismatch as a dispatch error. When verification matters, distinguish requested settings from confirmed execution. Missing metadata leaves any requirement for runtime proof unresolved.
+
+Verify decisive claims even when both assessments agree. Resolve material disagreements against the evidence. Briefly explain what the review changed or confirmed and what remains uncertain, then finish the original task. The main agent owns the decision and user communication.

@@ -36,6 +36,14 @@ test("development builds contain only resolvable copied plugins and unique versi
     assert.ok(second.startsWith(`${JSON.parse(beforeManifest).version}+codex.local-`));
     assert.equal(readFileSync(sourceManifest, "utf8"), beforeManifest);
     assert.equal(readFileSync(sourceCatalog, "utf8"), beforeCatalog);
+    const combined = join(fixture, "combined");
+    const advisorVersion = prepareCandidate(repositoryRoot, combined, "codex-advisor", developmentRoot);
+    const refreshed = join(fixture, "refreshed");
+    prepareCandidate(fixture, refreshed, "rpiv-codex", combined);
+    const refreshedCatalog = JSON.parse(readFileSync(join(refreshed, ".agents/plugins/marketplace.json"), "utf8"));
+    assert.deepEqual(refreshedCatalog.plugins.map((entry) => entry.name), ["rpiv-codex", "codex-advisor"]);
+    const advisorManifest = join(refreshed, "plugins/codex-advisor/.codex-plugin/plugin.json");
+    assert.equal(JSON.parse(readFileSync(advisorManifest, "utf8")).version, advisorVersion);
     symlinkSync(sourceManifest, join(fixture, "plugins/rpiv-codex/linked-manifest.json"));
     assert.throws(() => prepareCandidate(fixture, join(fixture, "linked"), "rpiv-codex"), /Cannot snapshot a symbolic link/);
   } finally {

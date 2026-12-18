@@ -1,6 +1,6 @@
 {
   "name": "codex-advisor",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A second opinion from a configured native Codex subagent for consequential decisions and stalled work.",
   "author": {
     "name": "Ryan Reynolds"
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "Codex Advisor",
     "shortDescription": "A focused second opinion during difficult work",
-    "longDescription": "Consult a configured Codex subagent when a consequential choice is ambiguous, approaches repeatedly fail, or evidence conflicts. The main agent evaluates the advice and continues the original task.",
+    "longDescription": "Ask a Codex subagent to critique a plan or independently assess evidence before a consequential decision. The main agent evaluates the advice and continues the original task.",
     "developerName": "Ryan Reynolds",
     "category": "Productivity",
     "capabilities": ["Interactive", "Read", "Write"],

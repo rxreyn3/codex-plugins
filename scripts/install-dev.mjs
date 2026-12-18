@@ -1,6 +1,6 @@
 import { execFileSync, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, cpSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
@@ -12,7 +12,7 @@ const codex = (...args) => JSON.parse(run("codex", [...args, "--json"]));
 const catalogPath = ".agents/plugins/marketplace.json";
 const manifestPath = ".codex-plugin/plugin.json";
 
-export function prepareCandidate(checkout, destination, plugin) {
+export function prepareCandidate(checkout, destination, plugin, previousRoot) {
   const catalog = readJson(join(checkout, catalogPath));
   const packagePath = `plugins/${plugin}`;
   const entry = catalog.plugins.find((item) => item.name === plugin);
@@ -33,11 +33,24 @@ export function prepareCandidate(checkout, destination, plugin) {
     },
   });
   mkdirSync(dirname(join(destination, catalogPath)), { recursive: true });
+  const plugins = [entry];
+  if (previousRoot && existsSync(join(previousRoot, catalogPath))) {
+    const previous = readJson(join(previousRoot, catalogPath));
+    for (const other of previous.plugins) {
+      if (other.name === plugin) continue;
+      const path = `plugins/${other.name}`;
+      if (!/^[a-z0-9-]+$/.test(other.name) || other.source.source !== "local" || other.source.path !== `./${path}`) {
+        throw new Error(`Unexpected development plugin source for ${other.name}`);
+      }
+      cpSync(join(previousRoot, path), join(destination, path), { recursive: true, verbatimSymlinks: true });
+      plugins.push(other);
+    }
+  }
   writeJson(join(destination, catalogPath), {
     ...catalog,
     name: `${catalog.name}-dev`,
     interface: { ...catalog.interface, displayName: `${catalog.interface.displayName} Development` },
-    plugins: [entry],
+    plugins,
   });
   writeJson(join(target, manifestPath), { ...manifest, version });
   return version;
@@ -132,7 +145,7 @@ async function main(plugin, [mode, ...extra]) {
     }
     const staging = mkdtempSync(`${root}-`);
     try {
-      const version = prepareCandidate(checkout, staging, plugin);
+      const version = prepareCandidate(checkout, staging, plugin, root);
       rmSync(root, { recursive: true, force: true });
       renameSync(staging, root);
       if (!registered) codex("plugin", "marketplace", "add", root);

@@ -14,17 +14,13 @@ Each stage skill owns its work and stops at an explicit boundary. A recommended 
 
 ![Codex Advisor: inspect, consult, verify, and continue; the main agent owns the task](docs/assets/codex-advisor-banner.png)
 
-**A focused second opinion.** `codex-advisor` consults a native Codex subagent when a consequential decision remains ambiguous, repeated attempts fail, or evidence conflicts. The main agent checks the advice and continues the task. [Consultation policy and configuration](docs/CODEX-ADVISOR.md).
+Codex Advisor can critique a proposed change or assess evidence independently before you draw a conclusion. [Consultation policy and configuration](docs/CODEX-ADVISOR.md).
 
 ### Encourage proactive use
 
-My global Codex instructions encourage agents to consider Advisor without waiting for an explicit request when a consequential decision remains ambiguous, repeated approaches fail, evidence conflicts, or an independent challenge would materially improve the result. Routine work and questions a quick direct check can settle do not need a consultation.
+To authorize consultation across projects, add this to `~/.codex/AGENTS.md`:
 
-After installing the plugin, you can add the same guidance to `~/.codex/AGENTS.md`:
-
-> When those conditions apply, actively consider the advisor instead of waiting for me to request it. Follow the skill's automatic policy using only a verified current working-model identity or my explicit declaration of it for this task. A manual request for an advisor bypasses that policy. Give the advice serious evidence-based consideration, verify material claims, share the useful conclusion briefly, and continue the original task.
-
-This encourages consultation; it does not override the skill's eligibility rules or transfer task ownership to the advisor.
+> Use `$codex-advisor` before making consequential recommendations or interpreting evidence someone will act on, even if your first answer seems sound. Skip routine checks and questions already independently reviewed unless something material has changed. Verify the advice and continue the task.
 
 ## Install
 
