@@ -346,6 +346,8 @@ Process slices sequentially. Locked earlier slices in the artifact are the sourc
 
 #### 6.1 Generate code and Success Criteria internally
 
+Before proposing code, define Success Criteria for this slice from the agreed behavior, constraints, and relevant Verification Notes. Describe observable outcomes for the normal path and consequential failure or boundary cases. For each, specify a repeatable check with the inputs or setup and expected result. Use the smallest check that can distinguish the expected outcome from the failure. If success depends on wiring, persistence, or a provider boundary that a focused test bypasses, include the appropriate integration or user-journey check in the existing verification sections.
+
 Generate complete, copy-pasteable code and complete Success Criteria for the current slice, but do not show all code to the developer by default:
 
 - New files include imports, types, implementation, exports, and complete tests.
@@ -353,7 +355,7 @@ Generate complete, copy-pasteable code and complete Success Criteria for the cur
 - Wiring shows the actual mount, registration, route, event, or dependency-injection point.
 - No pseudocode, unfinished task marker, or placeholder is allowed.
 - Automated and Manual Verification use `- [ ]` bullets and are atomic for this slice. Do not require a symbol, file, or behavior introduced by a later slice.
-- Derive criteria from this slice's code and its applicable Verification Notes. Put whole-repository baseline build and test commands only on the terminal slice.
+- Put whole-repository baseline build and test commands only on the terminal slice.
 
 After Slice 2, re-read the artifact's Architecture entries for files this slice touches and the Slices entries for locked predecessors. Extend the persisted emitted state, not conversation memory.
 

@@ -187,7 +187,7 @@ Each phase uses this structure:
 
 Populate `phases:` in body order. Each entry's `files:` is the complete set of plain paths in that phase's `### Changes Required:` section. `depends_on` contains only lower phase numbers supported by semantic Ordering Constraints; shared-file sequencing alone does not invent a semantic dependency.
 
-The plan's code comes only from the matching design Architecture entries. The Success Criteria come only from the matching design slice and remain byte-for-byte unchanged. Verification Notes may be summarized under Testing Strategy for context but do not replace the load-bearing per-phase criteria.
+The plan's code comes only from the matching design Architecture entries. The Success Criteria come only from the matching design slice and remain byte-for-byte unchanged. Under Testing Strategy, carry forward the Verification Notes needed to run and interpret those checks, including relevant setup, expected observations, and any whole-plan commands. Preserve each required outcome and failure case. If a criterion cannot be repeated or would miss the behavior it claims to verify, surface the gap through the existing review and revision path.
 
 Populate `## Accepted Design Decisions` with only the settled choices, interface constraints, and compact rationale needed to understand or revise the implementation later. Do not copy deliberation history or rejected alternatives. This section makes the ready plan self-contained without turning historical Design context into a routine downstream dependency.
 

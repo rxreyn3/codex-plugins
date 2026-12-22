@@ -27,7 +27,7 @@ last_updated: {Same ISO timestamp as date above}
 
 - ✓ {one-line label}: `{command from plan}` — {brief outcome}
 - ✗ {one-line label}: `{command from plan}` — {failure summary}
-- ✓ No regressions detected
+- Blocked: `{command from plan}` — {missing dependency or access}
 
 ### Code Review Findings
 
@@ -56,13 +56,15 @@ last_updated: {Same ISO timestamp as date above}
 
 ### Manual Testing Required:
 
-{Bulleted checklist when manual criteria exist:}
+{If verified journey or live evidence exists, record the environment, action, result, and evidence here.}
+
+{List outstanding criteria as unchecked steps. Include the expected observation and identify any blocker:}
 
 1. {Area}:
    - [ ] {Verifiable step}
    - [ ] {Verifiable step}
 
-{Or, when the plan has no manual criteria:}
+{If no manual checks remain:}
 
 None — {one-line reason}.
 

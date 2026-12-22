@@ -133,11 +133,13 @@ The directive is a machine-findable literal replacement:
 - target one co-located `*.test.ts`, `*.test.tsx`, `*.test.js`, or `*.test.jsx` file;
 - keep the target repository-relative and ensure the `find` substring exists;
 - never target snapshots, fixtures, golden masters, or other extensions;
-- record only a concrete one-file replacement.
+- record only a concrete one-file replacement. Tie any changed expectation to an approved behavior change. Never drop assertions or broaden expected results to make a failure pass.
 
 Anything requiring restructuring or a non-test target is plan-level work for the `$rpivc-revise` stage.
 
 ## Verification and plan state
+
+Before changing behavior for a bug fix, when practical, apply the planned regression test and run its planned check against the pre-fix code. Confirm the failure shows the reported behavior rather than a setup error. Then apply the fix, rerun the same check, and retain the test. Keep test edits and commands within the active execution mode. If the planned check cannot isolate the bug before the fix, report what prevented reproduction and what the post-fix checks establish.
 
 After each in-scope phase:
 
@@ -202,6 +204,8 @@ A mismatch response is incomplete while unanswered unless the final response car
 Do not use this mismatch flow for a missing earlier-phase prerequisite in single-phase mode; that case always uses the exact hard-error message above.
 
 ## Completion and pause reports
+
+For a bug fix, include the pre-fix failure and post-fix result, or the reason pre-fix reproduction was impractical. Report any remaining verification gaps without changing the plan's completion rules.
 
 When single-phase mode completes and a later implementation phase remains, render this report as ordinary Markdown without a surrounding code fence:
 

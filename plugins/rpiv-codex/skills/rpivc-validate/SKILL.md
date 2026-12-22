@@ -97,8 +97,8 @@ For every phase in plan order:
 
 1. Compare checked completion items with the actual implementation.
 2. Run every command from that phase's `#### Automated Verification:` section exactly as written, from the repository root. Do not substitute a preferred build tool or silently repair an invalid command.
-3. Record pass or fail and investigate the cause of each failure far enough to attribute it honestly.
-4. List every manual criterion as a concrete unchecked step for the developer; never claim an unperformed manual check passed.
+3. Record pass, fail, or blocked with the observed result or blocker. Investigate failures far enough to attribute them honestly. State what each check exercised, including when it ran against a stub or local fixture.
+4. Record any verified user-journey or live integration observation with its environment, action, result, and evidence. Report it separately from automated results. List each outstanding manual criterion as a concrete unchecked step with its expected result. For blocked checks, name the missing access, setup, or evidence. Never claim an unperformed manual check passed.
 5. Inspect relevant error paths, validation boundaries, likely regressions, and maintainability without inventing requirements outside the plan.
 
 #### Attribute whole-plan failures
@@ -167,6 +167,8 @@ Recommended next step: **Revise**
 ```
 
 If the verdict passes, render `Recommended next step: **Commit**` with no arguments fence. If it fails, do not recommend Commit.
+
+In the summary, call out any outstanding manual or live checks even when the verdict passes.
 
 Always stop after the report and handoff. A successor name is never permission to invoke that stage automatically.
 

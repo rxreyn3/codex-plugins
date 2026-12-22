@@ -17,7 +17,8 @@ Read the artifact and every target file in full.
 2. Identify locked prior slices touching a target file or declaring a symbol this slice references. Deep-walk those slices and collapse the rest to one `no overlap` note.
 3. Check prior exports, paths, names, and behaviors character-for-character against current references. Project the intermediate state as current checkout plus locked prior Architecture code in order.
 4. Verify slice atomicity. Its code and Success Criteria must work before any later slice. Flag future-only symbols, files, behaviors, or checks.
-5. Enumerate applicable Verification Notes, precedent lessons, and Pattern References. Quote the satisfying code or criterion, or state `NOT FOUND`.
+5. Independently derive concrete success and risk-bearing failure scenarios from the agreed intent and evidence. Check whether each proposed criterion would detect the corresponding wrong behavior, including when a stub or direct helper call bypasses the relevant boundary. Report gaps in the existing result fields.
+6. Enumerate applicable Verification Notes, precedent lessons, and Pattern References. Quote the satisfying code or criterion, or state `NOT FOUND`.
 
 ## Required output
 

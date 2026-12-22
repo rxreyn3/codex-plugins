@@ -317,6 +317,8 @@ Process exactly one phase at a time. Locked earlier phases are the source of tru
 
 Before Phase 1, dispatch additional Codebase Pattern Finder roles concurrently only for slices whose file kind or layer lacks a pattern from Step 2. Reuse one result for sibling shapes.
 
+Before proposing code, define Success Criteria for this phase from the agreed behavior, constraints, and relevant Verification Notes. Describe observable outcomes for the normal path and consequential failure or boundary cases. For each, specify a repeatable check with the inputs or setup and expected result. Use the smallest check that can distinguish the expected outcome from the failure. If success depends on wiring, persistence, or a provider boundary that a focused test bypasses, include the appropriate integration or user-journey check in the existing verification sections.
+
 Generate complete copy-pasteable code and complete Success Criteria, but hold both from the developer-facing checkpoint:
 
 - NEW files include imports, types, implementation, and exports.
